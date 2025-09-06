@@ -1,0 +1,47 @@
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white text-center">
+          <h4 class="mb-0">Payment Form</h4>
+        </div>
+        <div class="card-body">
+          <form action="{% url 'payments:create_checkout_session' %}" method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label for="name" class="form-label">Full Name</label>
+              <input type="text" class="form-control" id="name" name="name" placeholder="John Doe" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="amount" class="form-label">Amount (USD)</label>
+              <input type="number" class="form-control" id="amount" name="amount" step="0.01" placeholder="19.99" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="card-element" class="form-label">Card Details</label>
+              <div class="form-control" id="card-element">
+                <!-- Aquí va el elemento de tarjeta de Stripe o el input de tu pasarela -->
+              </div>
+            </div>
+
+            <div class="text-center">
+              <button type="submit" class="btn btn-success px-4 py-2">Pay Now</button>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer text-muted text-center small">
+          Secure payment powered by Stripe
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,158 @@
+[
+  {
+    "model": "app_chat.ChatGroup",
+    "pk": 1,
+    "fields": {
+      "group_name": "demo-chat-001",
+      "groupchat_name": "demo-chat",
+      "admin": 1,
+      "chat_type": "private_chat",
+      "is_private": false,
+      "members": [1, 2, 3]
+    }
+  },
+  {
+    "model": "app_chat.ChatGroup",
+    "pk": 2,
+    "fields": {
+      "group_name": "tech-talks-001",
+      "groupchat_name": "Tech Talks",
+      "admin": 1,
+      "chat_type": "group_chat",
+      "is_private": false,
+      "members": [1, 2, 3]
+    }
+  },
+  {
+    "model": "app_chat.ChatGroup",
+    "pk": 3,
+    "fields": {
+      "group_name": "ai-discussion-002",
+      "groupchat_name": "AI Discussion",
+      "admin": 1,
+      "chat_type": "all_chat",
+      "is_private": true,
+      "members": [1, 2]
+    }
+  },
+  {
+    "model": "app_chat.ChatGroup",
+    "pk": 4,
+    "fields": {
+      "group_name": "sports-chat-001",
+      "groupchat_name": "Sports Talk",
+      "admin": 2,
+      "chat_type": "group_chat",
+      "is_private": false,
+      "members": [1, 2, 4, 5]
+    }
+  },
+  {
+    "model": "app_chat.ChatGroup",
+    "pk": 5,
+    "fields": {
+      "group_name": "crypto-discussion-001",
+      "groupchat_name": "Crypto Investors",
+      "admin": 3,
+      "chat_type": "all_chat",
+      "is_private": true,
+      "members": [1, 3, 5]
+    }
+  },
+  {
+    "model": "app_chat.ChatGroup",
+    "pk": 6,
+    "fields": {
+      "group_name": "movies-fans-001",
+      "groupchat_name": "Movie Lovers",
+      "admin": 1,
+      "chat_type": "private_chat",
+      "is_private": false,
+      "members": [2, 3, 4]
+    }
+  },
+  {
+    "model": "app_chat.ChatGroup",
+    "pk": 7,
+    "fields": {
+      "group_name": "devs-corner-001",
+      "groupchat_name": "Developers Hub",
+      "admin": 2,
+      "chat_type": "group_chat",
+      "is_private": true,
+      "members": [1, 2, 3, 4]
+    }
+  },
+  {
+    "model": "app_chat.ChatGroup",
+    "pk": 8,
+    "fields": {
+      "group_name": "book-club-001",
+      "groupchat_name": "Book Lovers Club",
+      "admin": 3,
+      "chat_type": "group_chat",
+      "is_private": false,
+      "members": [1, 4, 5]
+    }
+  },
+  {
+    "model": "app_chat.ChatGroup",
+    "pk": 9,
+    "fields": {
+      "group_name": "fitness-group-001",
+      "groupchat_name": "Fitness Motivation",
+      "admin": 2,
+      "chat_type": "all_chat",
+      "is_private": false,
+      "members": [2, 3, 4, 5]
+    }
+  },
+  {
+    "model": "app_chat.ChatGroup",
+    "pk": 10,
+    "fields": {
+      "group_name": "music-lovers-001",
+      "groupchat_name": "Music & Beats",
+      "admin": 1,
+      "chat_type": "private_chat",
+      "is_private": true,
+      "members": [1, 3]
+    }
+  },
+  {
+    "model": "app_chat.ChatGroup",
+    "pk": 11,
+    "fields": {
+      "group_name": "travelers-chat-001",
+      "groupchat_name": "Travel Buddies",
+      "admin": 3,
+      "chat_type": "group_chat",
+      "is_private": false,
+      "members": [2, 4, 5]
+    }
+  },
+  {
+    "model": "app_chat.ChatGroup",
+    "pk": 12,
+    "fields": {
+      "group_name": "cooking-recipes-001",
+      "groupchat_name": "Master Chefs",
+      "admin": 2,
+      "chat_type": "all_chat",
+      "is_private": false,
+      "members": [1, 2, 3]
+    }
+  },
+  {
+    "model": "app_chat.ChatGroup",
+    "pk": 13,
+    "fields": {
+      "group_name": "photography-001",
+      "groupchat_name": "Photography Lovers",
+      "admin": 1,
+      "chat_type": "group_chat",
+      "is_private": true,
+      "members": [1, 3, 5]
+    }
+  }
+]

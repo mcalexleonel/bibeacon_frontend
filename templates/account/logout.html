@@ -1,0 +1,21 @@
+{% extends 'account/base.html' %}
+
+{% block title %} Logout {% endblock %}
+
+{% load i18n %}
+
+{% load static %}
+
+{% block content %}
+<div class="container text-center mt-5">
+    <img src="{% static 'images/logo.png' %}" alt="Logo" class="mb-4" style="height:60px;">
+    <h2 class="mb-4">{% trans "Sign Out" %}</h2>
+    <p>{% trans "Are you sure you want to sign out?" %}</p>
+
+    <form method="post" action="{% url 'account_logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">{% trans "Sign Out" %}</button>
+        <a href="/" class="btn btn-secondary">{% trans "Cancel" %}</a>
+    </form>
+</div>
+{% endblock %}

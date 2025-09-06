@@ -1,0 +1,31 @@
+[
+  { "model": "app_chat.GroupMessage", "pk": 1, "fields": { "group": 1, "author": 1, "body": "Hola equipo, ¿listos para la demo?", "file": null, "created": "2025-08-30T09:01:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 2, "fields": { "group": 1, "author": 2, "body": "Sí, solo falta revisar los últimos detalles.", "file": null, "created": "2025-08-30T09:03:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 3, "fields": { "group": 1, "author": 3, "body": "Yo puedo encargarme de las diapositivas.", "file": null, "created": "2025-08-30T09:05:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 4, "fields": { "group": 1, "author": 1, "body": "Perfecto, así avanzamos más rápido.", "file": null, "created": "2025-08-30T09:07:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 5, "fields": { "group": 1, "author": 2, "body": "Nos vemos en la reunión de las 10.", "file": null, "created": "2025-08-30T09:09:00Z" }},
+
+  { "model": "app_chat.GroupMessage", "pk": 6, "fields": { "group": 2, "author": 1, "body": "¿Alguien probó la nueva versión de Django?", "file": null, "created": "2025-08-30T10:01:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 7, "fields": { "group": 2, "author": 3, "body": "Sí, es mucho más estable con WebSockets.", "file": null, "created": "2025-08-30T10:03:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 8, "fields": { "group": 2, "author": 2, "body": "Entonces podemos actualizar nuestro proyecto.", "file": null, "created": "2025-08-30T10:05:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 9, "fields": { "group": 2, "author": 1, "body": "Sí, pero primero hay que testearlo bien.", "file": null, "created": "2025-08-30T10:07:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 10, "fields": { "group": 2, "author": 3, "body": "Yo puedo ayudar con las pruebas unitarias.", "file": null, "created": "2025-08-30T10:09:00Z" }},
+
+  { "model": "app_chat.GroupMessage", "pk": 11, "fields": { "group": 3, "author": 1, "body": "¿Vieron el nuevo modelo de OpenAI?", "file": null, "created": "2025-08-30T11:01:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 12, "fields": { "group": 3, "author": 2, "body": "Sí, está increíble. Mucho mejor en razonamiento.", "file": null, "created": "2025-08-30T11:03:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 13, "fields": { "group": 3, "author": 1, "body": "Podemos integrarlo al proyecto.", "file": null, "created": "2025-08-30T11:05:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 14, "fields": { "group": 3, "author": 2, "body": "Sí, pero hay que verificar costos primero.", "file": null, "created": "2025-08-30T11:07:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 15, "fields": { "group": 3, "author": 1, "body": "Lo revisamos en la próxima junta.", "file": null, "created": "2025-08-30T11:09:00Z" }},
+
+  { "model": "app_chat.GroupMessage", "pk": 16, "fields": { "group": 4, "author": 2, "body": "¡Qué golazo ayer en el partido!", "file": null, "created": "2025-08-30T12:01:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 17, "fields": { "group": 4, "author": 4, "body": "Sí, el equipo jugó muy bien.", "file": null, "created": "2025-08-30T12:03:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 18, "fields": { "group": 4, "author": 1, "body": "El próximo partido será difícil.", "file": null, "created": "2025-08-30T12:05:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 19, "fields": { "group": 4, "author": 5, "body": "Yo confío en que ganamos.", "file": null, "created": "2025-08-30T12:07:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 20, "fields": { "group": 4, "author": 2, "body": "Vamos a organizar una quiniela 😎", "file": null, "created": "2025-08-30T12:09:00Z" }},
+
+  { "model": "app_chat.GroupMessage", "pk": 21, "fields": { "group": 5, "author": 3, "body": "Bitcoin está subiendo otra vez 🚀", "file": null, "created": "2025-08-30T13:01:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 22, "fields": { "group": 5, "author": 1, "body": "Sí, hay mucha demanda últimamente.", "file": null, "created": "2025-08-30T13:03:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 23, "fields": { "group": 5, "author": 5, "body": "Creo que llegará a 80k antes de fin de año.", "file": null, "created": "2025-08-30T13:05:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 24, "fields": { "group": 5, "author": 3, "body": "Yo estoy comprando más ETH ahora.", "file": null, "created": "2025-08-30T13:07:00Z" }},
+  { "model": "app_chat.GroupMessage", "pk": 25, "fields": { "group": 5, "author": 1, "body": "Interesante, podríamos hacer un análisis técnico.", "file": null, "created": "2025-08-30T13:09:00Z" }}
+]

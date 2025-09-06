@@ -1,0 +1,75 @@
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const deleteButtons = document.querySelectorAll('.delete-btn');
+    
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', function (event) {
+                event.preventDefault();
+    
+                const formId = this.getAttribute('data-form-id');
+                const form = document.getElementById(formId);
+    
+                if (confirm('Are you sure you want to delete?')) {
+                    if (form) {
+                        form.submit();
+                    }
+                }
+            });
+        });
+    });
+</script>
+
+
+<script>
+    var getImg = document.getElementById('file-upload');
+
+    function openFile (file) {
+        var input = file.target;
+
+        var reader = new FileReader();
+        reader.onload = function(){
+            var dataURL = reader.result;      
+            document.getElementById('previewImg').src = dataURL;              
+            document.getElementById('image').value = dataURL;              
+        };
+        reader.readAsDataURL(input.files[0]);
+    };
+    
+    getImg.addEventListener('change', openFile)
+</script>
+
+
+<script>
+    const cityChoices = {
+        'AU': [{'val': 'Sydney', 'label': 'Sydney'}, {'val': 'Melbourne', 'label': 'Melbourne'}],
+        'US': [{'val': 'New York', 'label': 'New York'}, {'val': 'Los Angeles', 'label': 'Los Angeles'}],
+        'GB': [{'val': 'London', 'label': 'London'}, {'val': 'Manchester', 'label': 'Manchester'}],
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const countrySelect = document.getElementById('id_country');
+        const citySelect = document.getElementById('id_city');
+
+        function updateCityOptions(countryCode) {
+            citySelect.innerHTML = '';
+            if (cityChoices[countryCode]) {
+                cityChoices[countryCode].forEach(city => {
+                    const option = document.createElement('option');
+                    option.value = city.val;
+                    option.text = city.label;
+                    citySelect.appendChild(option);
+                });
+            }
+        }
+
+        countrySelect.addEventListener('change', function () {
+            updateCityOptions(this.value);
+        });
+
+        // Optional: trigger it on load if country is pre-filled
+        updateCityOptions(countrySelect.value);
+    });
+</script>
+
+

@@ -1,0 +1,84 @@
+
+{% load static %}
+
+<div class="col-xl-5">
+    <div class="checkout-progress-indicator ">
+        <div class="checkout-progress justify-content-center px-0">
+            <div class="{% if step_stage == 1 %}step current{% else %}step{% endif %}" id="1">
+                <span>1</span>
+            </div>
+            <div class="{% if step_stage == 2 %}step current{% else %}step{% endif %}" id="2">
+                <span>2</span>
+            </div>
+            <div class="{% if step_stage == 3 %}step current{% else %}step{% endif %}" id="3">
+                <span>3</span>
+            </div>
+            <div class="{% if step_stage == 4 %}step current{% else %}step{% endif %}" id="4">
+                <span>4</span>
+            </div>
+        </div>
+        <div class="card-header border-bottom-0">
+            <h4>Create Account</h4>
+            <p>"This information is required and 
+                will remain unchanged in the future."</p>
+            <div class="div">
+                <img class="svg w-100" src="{% static 'img/svg/progress1.svg' %}" alt="img">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-xl-7 col-lg-8 col-sm-10">
+    <div class="card checkout-shipping-form h-100vh">
+        <div class="card-header border-bottom-0 align-content-start pb-sm-0 pb-1 px-0">
+            <h4 class="fw-500">1. Please create your account</h4>
+        </div>
+        <div class="card-body p-0">
+            <div class="edit-profile__body">
+
+                <form method="post" action="{% url 'profile:create-user' %}">
+                    {% csrf_token %}
+                    {{ user_form.non_field_errors }}
+                
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" class="form-control" id="username" name="username" placeholder="username" value="{{ user_form.username.value|default_if_none:'' }}" required>
+                        {% if user_form and user_form.errors.username %}
+                            <div class="text-danger mt-2">{{ user_form.errors.username.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name">name</label>
+                        <input type="text" class="form-control" id="name" name="first_name" placeholder="name" value="{{ user_form.first_name.value|default_if_none:'' }}" required>
+                        {% if user_form and user_form.errors.first_name %}
+                            <div class="text-danger mt-2">{{ user_form.errors.first_name }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="surname">surname</label>
+                        <input type="text" class="form-control" id="surname" name="last_name" placeholder="surname" value="{{ user_form.last_name.value|default_if_none:'' }}" required>
+                        {% if user_form and user_form.errors.last_name %}
+                            <div class="text-danger mt-2">{{ user_form.errors.last_name }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="username@email.com" value="{{ user_form.email.value|default_if_none:'' }}" required>
+                    </div>
+                    <div class="form-group create-passord" >
+                        <label for="password">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Password" value="{{ user_form.password.value|default_if_none:'' }}" required>
+                        <span class="create-passord-warn">Enter a valid password. Min 6 characters long</span>
+                    </div>
+                    <div class="button-group d-flex pt-20 mb-20 justify-content-md-end justify-content-center">
+                        <button class="btn btn-primary btn-default btn-squared text-capitalize text-white">
+                            Save & Next<i class="ms-10 me-0 las la-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

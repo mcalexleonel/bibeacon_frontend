@@ -1,0 +1,132 @@
+{% extends 'layout/app.html' %}
+
+{% block title %} Chat {% endblock %}
+
+{% load i18n %}
+{% load static %}
+{% load chat_filters %} 
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="breadcrumb-main">
+                <h4 class="text-capitalize breadcrumb-title">{% translate "chat-menu-title" %}</h4>
+                <div class="breadcrumb-action justify-content-center flex-wrap">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#"><i class="las la-home"></i>Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{% translate "chat-menu-title" %}</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="chat-area d-flex mb-40">
+
+    <div class="mb-lg-0 mb-40 chat-sidebar">
+        <div class="sidebar-group left-sidebar chat_sidebar">
+            <div id="chat" class="left-sidebar-wrap radius-xl active">
+                <div class="chat-wrapper py-25">
+                    
+                    <div class="search-header">
+                        <form action="/" class="d-flex align-items-center">
+                            <img src="{% static 'img/svg/search.svg' %}" alt="search" class="svg">
+                            <input class="form-control me-sm-2 border-0 box-shadow-none" type="search" placeholder="Search" aria-label="Search">
+                        </form>
+                    </div>
+
+                    <div class="search-tab">
+                        <ul class="nav ap-tab-main border-bottom text-capitalize" id="ueberTab" role="tablist">
+                            <li class="nav-item me-0">
+                                <a class="nav-link active"
+                                hx-get="{% url 'chat:load_tab' 'private' %}"
+                                hx-target="#ueberTabA"
+                                hx-swap="innerHTML"
+                                hx-trigger="click"
+                                hx-vals='{"section": "ueberTabB"}'
+                                data-tab="private">
+                                    private chat
+                                </a>
+                            </li>
+
+                            <li class="nav-item me-0">
+                                <a class="nav-link"
+                                hx-get="{% url 'chat:load_tab' 'group' %}"
+                                hx-target="#ueberTabA"
+                                hx-swap="innerHTML"
+                                hx-trigger="click"
+                                hx-vals='{"section": "ueberTabB"}'
+                                data-tab="group">
+                                    group chat
+                                    <span class="total-message ms-1">
+                                        <span class="badge badge-danger">5</span>
+                                    </span>
+                                </a>
+                            </li>
+
+                            <li class="nav-item me-0">
+                                <a class="nav-link"
+                                hx-get="{% url 'chat:load_tab' 'contacts' %}"
+                                hx-target="#ueberTabA"
+                                hx-swap="innerHTML"
+                                hx-trigger="click"
+                                hx-vals='{"section": "ueberTabB"}'
+                                data-tab="contacts">
+                                    all contact
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="search-body">
+                        <div class="tab-content" id="ueberTabA"
+                            hx-get="{% url 'chat:load_tab' chat_type %}"
+                            hx-trigger="load"
+                            hx-swap="innerHTML">
+
+                                {% include 'apps/app_chat/partials/_conversation_list.html' %}
+
+                        </div>
+                    </div>
+
+                </div>            
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="ueberTabB"
+        hx-get="{% url 'chat:load_conversation' chatroom_name %}"
+        hx-trigger="load"
+        hx-swap="innerHTML">
+
+            {% include 'apps/app_chat/partials/_conversation_messages.html' %}
+
+    </div>
+
+
+</div>
+{% endblock %}
+
+
+{% block javascript %}
+<script>
+    function scrollToBottom(time=0) {
+        setTimeout(function() {
+            const container = document.getElementById('chat_messages');
+            container.scrollTop = container.scrollHeight;
+        }, time);
+    }
+    scrollToBottom();
+
+    // Escucha nuevos mensajes y hace scroll automáticamente
+    document.addEventListener('htmx:afterSwap', function(evt) {
+        if (evt.detail.target.id === 'chat_messages') {
+            scrollToBottom(100);
+        }
+    });
+</script>
+{% endblock %}

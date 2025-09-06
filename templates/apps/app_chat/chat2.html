@@ -1,0 +1,322 @@
+{% extends 'layout/app.html' %}
+
+{% block title %} Chat {% endblock %}
+
+{% load i18n %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="breadcrumb-main">
+                <h4 class="text-capitalize breadcrumb-title">{% translate "chat-menu-title" %}</h4>
+                <div class="breadcrumb-action justify-content-center flex-wrap">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#"><i class="las la-home"></i>Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{% translate "chat-menu-title" %}</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="chat-area d-flex mb-40">
+
+    <div class="mb-lg-0 mb-40 chat-sidebar">
+        <div class="sidebar-group left-sidebar chat_sidebar">
+            <div id="chat" class="left-sidebar-wrap radius-xl active">
+                <div class="chat-wrapper py-25">
+                    
+                    <div class="search-header">
+                        <form action="/" class="d-flex align-items-center">
+                            <img src="{% static 'img/svg/search.svg' %}" alt="search" class="svg">
+                            <input class="form-control me-sm-2 border-0 box-shadow-none" type="search" placeholder="Search" aria-label="Search">
+                        </form>
+                    </div>
+
+                    <div class="search-tab">
+                        <ul class="nav ap-tab-main border-bottom text-capitalize" id="ueberTab" role="tablist">
+                            <li class="nav-item me-0">
+                                <a class="nav-link active"
+                                hx-get="{% url 'chat:conversations' 'private' %}"
+                                hx-target="#ueberTabA"
+                                hx-swap="innerHTML"
+                                data-chat-type="private"
+                                id="first-tab"
+                                data-bs-toggle="tab"
+                                href="#first"
+                                role="tab">private chat</a>
+                            </li>
+                            <li class="nav-item me-0">
+                                <a class="nav-link"
+                                hx-get="{% url 'chat:conversations' 'group' %}"
+                                hx-target="#ueberTabA"
+                                hx-swap="innerHTML"
+                                data-chat-type="group"
+                                id="second-tab"
+                                data-bs-toggle="tab"
+                                href="#second"
+                                role="tab">group chat</a>
+                            </li>
+                            <li class="nav-item me-0">
+                                <a class="nav-link"
+                                hx-get="{% url 'chat:conversations' 'all' %}"
+                                hx-target="#ueberTabA"
+                                hx-swap="innerHTML"
+                                data-chat-type="all"
+                                id="third-tab"
+                                data-bs-toggle="tab"
+                                href="#third"
+                                role="tab">all contact</a>
+                            </li>
+
+                        </ul>
+                    </div>
+
+                    <div class="search-body">
+                        <div class="tab-content" id="ueberTabA">
+
+                            {% include 'apps/app_chat/partials/chat_messages.html' %}
+
+                        </div>
+                    </div>
+
+                </div>            
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="ueberTabB">
+
+        <div class="tab-pane fade show active" id="panel_b_first" role="tabpanel" aria-labelledby="first-tab">
+            <div class="chat">
+                <div class="chat-body bg-white radius-xl pb-10">
+
+                    <div class="chat-header">
+                        <div class="media chat-name align-items-center">
+                            <div class="media-body align-self-center ">
+                                <h5 class=" mb-0 fw-500 mb-2">Domnic Harys</h5>
+                                <div class="media-body__content d-flex align-items-center">
+                                    <span class="badge-dot dot-success me-1"></span>
+                                    <small class="d-flex color-light fs-12 text-capitalize">
+                                        active now
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="nav flex-nowrap">
+                            <li class="nav-item list-inline-item me-0">
+                                <div class="dropdown">
+                                    <a href="#" role="button" title="Details" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <img class="svg" src="{% static 'img/svg/more-vertical.svg' %}" alt="more-vertical">
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right">
+                                        <a class="dropdown-item align-items-center d-flex" href="#" data-chat-info-toggle="">
+                                            <img class="svg" src="{% static 'img/svg/users.svg' %}" alt="users">
+                                            <span>Create new group</span>
+                                        </a>
+                                        <a class="dropdown-item align-items-center d-flex" href="#">
+                                            <img class="svg" src="{% static 'img/svg/trash-2.svg' %}" alt="">
+                                            <span>Delete conversation</span>
+                                        </a>
+                                        <a class="dropdown-item align-items-center d-flex" href="#">
+                                            <img class="svg" src="{% static 'img/svg/x-octagon.svg' %}" alt="x-octagon">
+                                            <span>Block & report</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="private_chat_messages" class="chat-box chat-box--big p-xl-30 ps-lg-20 pe-lg-0">
+                        {% for message in chat_messages reversed %}
+                            {% include 'apps/app_chat/chat_message.html' %}
+                        {% endfor %}
+                    </div>
+
+                    <!-- Private Chat -->
+                    <form hx-ext="ws"
+                        ws-connect="/ws/chatroom/{{ chatroom_name }}"
+                        ws-send
+                        _="on htmx:wsAfterSend reset() me">
+                        {% csrf_token %}
+                        <input type="text" name="body" placeholder="Type your message..." required>
+                        <button type="submit">Send</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="panel_b_second" role="tabpanel" aria-labelledby="second-tab">
+            <div class="chat">
+                <div class="chat-body bg-white radius-xl">
+                    
+                    <div class="chat-header">
+                        <div class="media chat-name align-items-center">
+                            <div class="media-body align-self-center ">
+                                <h5 class=" mb-0 fw-500 text-uppercase">ui/ux group</h5>
+                            </div>
+                        </div>
+                        <div class="image-group">
+                            <ul class="d-flex">
+                                <li>
+                                    <img src="{% static 'img/author/1.jpg' %}" alt="img" class="wh-30 rounded-circle">
+                                </li>
+                                <li>
+                                    <img src="{% static 'img/author/1.jpg' %}" alt="img" class="wh-30 rounded-circle">
+                                </li>
+                                <li>
+                                    <img src="{% static 'img/author/1.jpg' %}" alt="img" class="wh-30 rounded-circle">
+                                </li>
+                                <li>
+                                    <img src="{% static 'img/author/1.jpg' %}" alt="img" class="wh-30 rounded-circle">
+                                </li>
+                                <li>
+                                    <img src="{% static 'img/author/1.jpg' %}" alt="img" class="wh-30 rounded-circle">
+                                </li>
+                                <li>
+                                    <a href="#" class="bg-primary rounded-circle wh-30 color-white content-center fs-10 fw-500">20+</a>
+                                </li>
+                                <li>
+                                    <a href="#" class="border rounded-circle wh-30 color-extra-light content-center">
+                                        <img src="{% static 'img/svg/plus.svg' %}" alt="plus" class="svg">
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <ul class="nav flex-nowrap">
+                            <li class="nav-item list-inline-item d-none d-sm-block me-0">
+                                <div class="dropdown">
+                                    <a href="#" role="button" title="Details" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <img class="svg" src="{% static 'img/svg/more-vertical.svg' %}" alt="more-vertical">
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right">
+                                        <a class="dropdown-item align-items-center d-flex" href="#" data-chat-info-toggle="">
+                                            <img class="svg" src="{% static 'img/svg/users.svg' %}" alt="users">
+                                            <span>Create new group</span>
+                                        </a>
+                                        <a class="dropdown-item align-items-center d-flex" href="#">
+                                            <img class="svg" src="{% static 'img/svg/trash-2.svg' %}" alt="">
+                                            <span>Delete conversation</span>
+                                        </a>
+                                        <a class="dropdown-item align-items-center d-flex" href="#">
+                                            <img class="svg" src="{% static 'img/svg/x-octagon.svg' %}" alt="x-octagon">
+                                            <span>Block & report</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div id="group_chat_messages" class="chat-box chat-box--big p-xl-30 ps-lg-20 pe-lg-0">
+                        {% for message in chat_messages reversed %}
+                            {% include 'apps/app_chat/chat_message.html' %}
+                        {% endfor %}
+                    </div>
+
+                    <!-- Group Chat -->
+                    <form hx-ext="ws"
+                        ws-connect="/ws/chatroom/{{ chatroom_name }}"
+                        ws-send
+                        _="on htmx:wsAfterSend reset() me">
+                        {% csrf_token %}
+                        <input type="text" name="body" placeholder="Type your message..." required>
+                        <button type="submit">Send</button>
+                    </form>
+                
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="panel_b_thrid" role="tabpanel" aria-labelledby="third-tab">
+            <div class="chat">
+                <div class="chat-body bg-white radius-xl">
+
+                    <div class="chat-header">
+                        <div class="media chat-name align-items-center">
+                            <div class="media-body align-self-center ">
+                                <h5 class=" mb-0 fw-500 mb-2">Domnic Harys</h5>
+                                <div class="media-body__content d-flex align-items-center">
+                                    <span class="badge-dot dot-success me-1"></span>
+                                    <small class="d-flex color-light fs-12 text-capitalize">
+                                        active now
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="nav flex-nowrap">
+                            <li class="nav-item list-inline-item me-0">
+                                <div class="dropdown">
+                                    <a href="#" role="button" title="Details" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <img class="svg" src="{% static 'img/svg/more-vertical.svg' %}" alt="more-vertical">
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-right">
+                                        <a class="dropdown-item align-items-center d-flex" href="#" data-chat-info-toggle="">
+                                            <img class="svg" src="{% static 'img/svg/users.svg' %}" alt="users">
+                                            <span>Create new group</span>
+                                        </a>
+                                        <a class="dropdown-item align-items-center d-flex" href="#">
+                                            <img class="svg" src="{% static 'img/svg/trash-2.svg' %}" alt="">
+                                            <span>Delete conversation</span>
+                                        </a>
+                                        <a class="dropdown-item align-items-center d-flex" href="#">
+                                            <img class="svg" src="{% static 'img/svg/x-octagon.svg' %}" alt="x-octagon">
+                                            <span>Block & report</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div id="all_chat_messages" class="chat-box chat-box--big p-xl-30 ps-lg-20 pe-lg-0">
+                        {% for message in chat_messages reversed %}
+                            {% include 'apps/app_chat/chat_message.html' %}
+                        {% endfor %}
+                    </div>
+
+                    <!-- All Contact Chat -->
+                    <form hx-ext="ws"
+                        ws-connect="/ws/chatroom/{{ chatroom_name }}"
+                        ws-send_="on htmx:wsAfterSend reset() me">
+                        {% csrf_token %}
+                        <input type="text" name="body" placeholder="Type your message..." required>
+                        <button type="submit">Send</button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+</div>
+{% endblock %}
+
+{% block javascript %}
+<script>
+    function scrollToBottom(time=0) {
+        setTimeout(function() {
+            const container = document.getElementById('chat_messages');
+            container.scrollTop = container.scrollHeight;
+        }, time);
+    }
+    scrollToBottom();
+
+    // Escucha nuevos mensajes y hace scroll automáticamente
+    document.addEventListener('htmx:afterSwap', function(evt) {
+        if (evt.detail.target.id === 'chat_messages') {
+            scrollToBottom(100);
+        }
+    });
+</script>
+{% endblock %}

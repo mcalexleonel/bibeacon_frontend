@@ -1,0 +1,79 @@
+{% load static %}
+{% load chat_filters %} 
+
+<ul class="user-list">
+
+
+    {% if chat_type == 'private' %}
+        <li>
+            <div class="user-button-top">
+                <button type="button" class="border bg-normal color-gray rounded-pill content-center">
+                    <img class="svg" src="{% static 'img/svg/edit.svg' %}" alt="edit">create chat</button>
+            </div>
+        </li>
+
+    {% elif chat_type == 'group' %}
+        <li>
+            <div class="user-button-top">
+                <button type="button" class="border bg-normal color-gray rounded-pill content-center">
+                    <img class="svg" src="{% static 'img/svg/edit.svg' %}" alt="edit">create a new group</button>
+            </div>
+        </li>
+
+    {% else %}
+        <li>
+            <div class="user-button-top">
+                <button type="button" class="border bg-normal color-gray rounded-pill content-center">
+                    <img class="svg" src="{% static 'img/svg/user-plus.svg' %}" alt="user-plus">Add New Contact</button>
+            </div>
+        </li>
+    {% endif %}
+
+
+
+    {% for room in chat_groups %}
+        <li class="user-list-item"
+            hx-get="{% url 'chat:load_conversation' room.group_name %}"
+            hx-target="#ueberTabB"
+            hx-swap="innerHTML"
+            hx-push-url="true">
+            <div class="user-list-item__wrapper">
+                <div class="avatar avatar-circle ms-0">
+                    <img src="{% static 'img/ellipse1.png' %}" class="rounded-circle wh-46 d-flex bg-opacity-primary" alt="image">
+                    <div class="badge-direction-bottom">
+                        {% if last_user_is_online %}
+                            <span class="chat-badge-dot avatar-online"></span>
+                        {% else %}
+                            <span class="chat-badge-dot avatar-offline"></span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="users-list-body">
+                    <div class="users-list-body-title">
+                        <h6>{{room.groupchat_name}}</h6>
+                        <div class="text-limit" data-maxlength="10">
+                            <p class="mb-0"><span>{{room.last_message|format_long_text }}</span></p>
+                        </div>
+                    </div>
+                    <div class="last-chat-time unread">
+                        <small>{{ room.last_message_time|format_message_time }}</small>
+                        <div class="total-message mt-1 d-flex justify-content-end">
+                            {% if room.unread_messages > 0 %}
+                                <span class="badge badge-success">{{ room.unread_messages }}</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+    {% empty %}
+        <li>No conversations</li>
+    {% endfor %}
+
+
+
+
+</ul>
+
+
+

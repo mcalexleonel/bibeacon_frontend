@@ -1,0 +1,64 @@
+{% load static %}
+
+<div class="chat">
+    <div class="chat-body bg-white radius-xl">
+
+        <div class="chat-header">
+            <div class="media chat-name align-items-center">
+                <div class="media-body align-self-center ">
+                    <h5 class=" mb-0 fw-500 mb-2">{{chatroom_name}}</h5>
+                    <div class="media-body__content d-flex align-items-center">
+                        <span class="badge-dot dot-success me-1"></span>
+                        <small class="d-flex color-light fs-12 text-capitalize">
+                            active now
+                        </small>
+                    </div>
+                </div>
+            </div>
+            <ul class="nav flex-nowrap">
+                <li class="nav-item list-inline-item me-0">
+                    <div class="dropdown">
+                        <a href="#" role="button" title="Details" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <img class="svg" src="{% static 'img/svg/more-vertical.svg' %}" alt="more-vertical">
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right">
+                            <a class="dropdown-item align-items-center d-flex" href="#" data-chat-info-toggle="">
+                                <img class="svg" src="{% static 'img/svg/users.svg' %}" alt="users">
+                                <span>Create new group</span>
+                            </a>
+                            <a class="dropdown-item align-items-center d-flex" href="#">
+                                <img class="svg" src="{% static 'img/svg/trash-2.svg' %}" alt="">
+                                <span>Delete conversation</span>
+                            </a>
+                            <a class="dropdown-item align-items-center d-flex" href="#">
+                                <img class="svg" src="{% static 'img/svg/x-octagon.svg' %}" alt="x-octagon">
+                                <span>Block & report</span>
+                            </a>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div id="chat_messages" class="chat-box chat-box--big p-xl-30 ps-lg-20 pe-lg-0">
+            {% for message in messages reversed %}
+                {% if message.body %}
+                    {% include 'apps/app_chat/partials/chat_message.html' %}
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <form hx-ext="ws"
+            ws-connect="/ws/chatroom/{{ chatroom_name }}"
+            ws-send
+            _="on htmx:wsBeforeSend if !this.body.value then cancel()">
+            {% csrf_token %}
+            <input type="text" name="body" placeholder="Type your message..." required>
+            <button type="submit">Send</button>
+        </form>
+
+    </div>
+</div>
+
+
+
